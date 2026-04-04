@@ -1,16 +1,20 @@
 {
   "name": "vlayer-demo-nextjs",
   "version": "1.0.0",
+  "description": "Demo Next.js health app with intentional HIPAA violations",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "scan": "npx vlayer scan ./src"
+    "scan": "npx vlayer scan ./src",
+    "scan:report": "npx vlayer scan ./src -f html -o hipaa-report.html",
+    "score": "npx vlayer score ./src"
   },
   "dependencies": {
-    "next": "^15.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  }
+    "next": "^14.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "@supabase/supabase-js": "^2.0.0"
+  },
+  "keywords": ["vlayer", "hipaa", "demo", "healthcare", "compliance"]
 }
