@@ -8,17 +8,15 @@ on:
 
 jobs:
   hipaa-scan:
-    name: vlayer HIPAA Scanner
+    name: HIPAA scanner
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install vlayer
-        run: npm install -g verification-layer
       - name: Run HIPAA compliance scan
-        run: npx vlayer scan ./src -f json -o vlayer-report.json || true
+        run: npx --yes verification-layer scan ./src -f json -o vlayer-report.json || true
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4

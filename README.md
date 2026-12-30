@@ -1,6 +1,6 @@
-# vlayer Demo: Next.js Health App with HIPAA Violations
+# Demo: a Next.js health app with HIPAA violations
 
-This is a **deliberately insecure** Next.js health app designed to demonstrate [vlayer](https://vlayer.app) HIPAA compliance scanning.
+This is a **deliberately insecure** app, made to try [verification-layer](https://github.com/Francosimon53/verification-layer), the open-source HIPAA scanner that [vlayer](https://vlayer.app) began as. Every patient in it is made up.
 
 > **DO NOT use this code in production.** It contains intentional security and compliance violations.
 
@@ -9,27 +9,27 @@ This is a **deliberately insecure** Next.js health app designed to demonstrate [
 ```bash
 git clone https://github.com/Francosimon53/vlayer-demo-nextjs.git
 cd vlayer-demo-nextjs
-npx vlayer scan ./src
-npx vlayer score ./src
+npx verification-layer scan ./src
+npx verification-layer score ./src
 ```
 
-## What vlayer finds
+## What the scanner finds
 
-Running `npx vlayer scan ./src` on this project detects **15+ violations** across all 5 HIPAA categories:
+Version 0.28.1 finds **15 types of problem** in `./src`, in all five categories:
 
-| Category | Findings | Examples |
+| Category | Types | Examples |
 |----------|----------|----------|
-| PHI Exposure | 5 | SSN in logs, DOB in URLs, diagnosis in error messages |
-| Encryption | 3 | MD5 hashing, HTTP endpoints, hardcoded keys |
-| Audit Logging | 3 | No access logging, mutable logs, missing auth logging |
-| Access Control | 2 | No auth on PHI endpoint, no RBAC |
-| Data Retention | 2 | No retention policy, unlogged deletes |
+| Patient data exposed | 6 | Names and social security numbers in logs, patient data in localStorage |
+| Encryption | 2 | Patient data stored without encryption, an HTTP address |
+| Access control | 2 | Patient records read without checking the role, `SELECT *` |
+| Audit logging | 2 | Error details sent to the user, no vulnerability scanning |
+| Data retention | 3 | A delete that leaves no record, cached patient data, no backups |
 
 ## Learn more
 
-- [vlayer Documentation](https://docs.vlayer.app)
-- [vlayer Playground](https://play.vlayer.app)
-- [GitHub](https://github.com/Francosimon53/verification-layer)
+- [The scanner](https://vlayer.app/scanner)
+- [Try it in your browser](https://play.vlayer.app)
+- [Its code](https://github.com/Francosimon53/verification-layer)
 
 ## License
 
