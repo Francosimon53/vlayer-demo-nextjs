@@ -15,13 +15,13 @@ npx verification-layer score ./src
 
 ## What the scanner finds
 
-Version 0.28.1 finds **21 problems** in `./src`, in all five categories:
+Version 0.28.1 finds **15 types of problem** in `./src`, in all five categories:
 
-| Category | Problems | Examples |
+| Category | Types | Examples |
 |----------|----------|----------|
-| Patient data exposed | 11 | Names and social security numbers in logs, patient data in localStorage |
+| Patient data exposed | 6 | Names and social security numbers in logs, patient data in localStorage |
 | Encryption | 2 | Patient data stored without encryption, an HTTP address |
-| Access control | 3 | Patient records read without checking the role, `SELECT *` |
+| Access control | 2 | Patient records read without checking the role, `SELECT *` |
 | Audit logging | 2 | Error details sent to the user, no vulnerability scanning |
 | Data retention | 3 | A delete that leaves no record, cached patient data, no backups |
 
